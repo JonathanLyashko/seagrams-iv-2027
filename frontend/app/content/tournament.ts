@@ -97,7 +97,7 @@ export const schedule: readonly ScheduleDay[] = [
 
 export const team = [
   {
-    title: "Tournament Organizing Committee",
+    title: "Tournament Directions",
     members: [
       { id: "jonathan-lyashko", name: "Jonathan Lyashko", role: "TD & CA" },
       { id: "nyx-kucharski", name: "Nyx Kucharski", role: "TD" },
@@ -105,7 +105,7 @@ export const team = [
     ]
   },
   {
-    title: "Chief Adjudication Panel (CAP)",
+    title: "Chief Adjudicators",
     members: [
       { id: "taira-mehta", name: "Taira Mehta", role: "CA" },
       { id: "ted-ren", name: "Ted Ren", role: "CA" },
@@ -163,6 +163,6 @@ export const faq: readonly {
   },
   {
     question: "Where will the tournament be held?",
-    answer: "In person at the University of Waterloo campus (exact buildings TBD). Announcements happen in the GA and on Facebook."
+    answer: "In person at the University of Waterloo campus (exact buildings TBD). Announcements happen in the GA and on Discord."
   }
 ];
