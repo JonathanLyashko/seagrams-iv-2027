@@ -1,0 +1,435 @@
+.container {
+  width: min(69rem, calc(100% - 2 * clamp(1rem, 4vw, 2rem)));
+  margin-inline: auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: clamp(1rem, 3vw, 1.875rem);
+}
+
+.hostLogos {
+  --host-logo-size: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.3rem, 1vw, 0.625rem);
+  color: var(--ink);
+  line-height: 1;
+}
+
+.hostLogo {
+  flex: none;
+  width: var(--host-logo-size);
+  height: var(--host-logo-size);
+}
+
+.hostSeparator {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.laurierLogo {
+  position: relative;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+}
+
+.laurierLogo img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 164%;
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+
+@media (min-width: 32rem) {
+  .hostLogos { --host-logo-size: 3.5rem; }
+}
+
+.skipLink {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1;
+  transform: translateY(-200%);
+  padding: 0.5rem 0.75rem;
+  background: var(--paper);
+}
+
+.skipLink:focus { transform: none; }
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  flex: none;
+  width: fit-content;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #d8a982;
+  border-radius: 999px;
+  background: var(--peach);
+  color: var(--link);
+  box-shadow: 0 2px 0 #e8c5a8;
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.action:hover { background: #f8d4bc; }
+
+.primary {
+  color: var(--paper);
+  background: var(--link);
+}
+
+.primary:hover {
+  color: var(--paper);
+  background: var(--link-hover);
+}
+
+.title {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6.5vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.coverCaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.125rem 1rem;
+  margin-block: 0.625rem 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--brass);
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.cover {
+  display: grid;
+  align-items: center;
+  gap: 0.25rem;
+  padding: clamp(1rem, 3.75vw, 2.25rem);
+  border: 1px solid var(--rule);
+  border-radius: 1.25rem;
+  background: linear-gradient(110deg, #fff4e1, #fae9ce);
+  box-shadow: 0 3px 0 #f0d9ba;
+}
+
+.invitation h2 {
+  color: var(--link);
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4.65vw, 3.5rem);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.invitation p {
+  max-width: 38ch;
+  margin-top: 0.6rem;
+  font-size: clamp(1rem, 1.7vw, 1.125rem);
+}
+
+.coverArt {
+  position: relative;
+  isolation: isolate;
+  justify-self: center;
+  width: min(73%, 15rem);
+  height: auto;
+  margin: 0 auto -0.375rem;
+}
+
+.coverArt::before {
+  position: absolute;
+  z-index: -1;
+  inset: 14% 14% 13%;
+  border-radius: 49% 51% 55% 45% / 53% 48% 52% 47%;
+  background: var(--honey);
+  transform: rotate(-7deg);
+  content: "";
+}
+
+.coverArt img {
+  width: 100%;
+  height: auto;
+  transform: rotate(-3deg);
+}
+
+.eventSummary {
+  margin-top: 0.625rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+  background: var(--wash);
+}
+
+.contents {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.25rem;
+  padding: 0.125rem 0.375rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.contents a {
+  padding: 0.2rem 0.375rem;
+  border-radius: 0.3rem;
+  text-decoration: none;
+}
+
+.contents a:hover {
+  background: var(--peach);
+  text-decoration: underline;
+}
+
+.eventDetails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 0.875rem;
+  padding: 0.3rem 0.75rem 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.eventDetails dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.eventDetails a { font-weight: 700; }
+
+.package {
+  margin-top: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.packageSection { border-top: 1px solid var(--rule); }
+
+.packageHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.125rem;
+  padding: 0.55rem 0.375rem 0.55rem 0;
+  color: var(--link);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.packageHeading::-webkit-details-marker { display: none; }
+.packageHeading:hover { background: var(--wash); }
+
+.packageHeading::after {
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.375rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.12rem) rotate(45deg);
+  content: "";
+}
+
+.packageSection[open] > .packageHeading {
+  color: var(--link-hover);
+}
+
+.packageSection[open] > .packageHeading::after {
+  transform: translateY(0.12rem) rotate(225deg);
+}
+
+.sectionBody {
+  scroll-margin-top: 3.25rem;
+  padding-bottom: 1.25rem;
+}
+
+.sectionDescription {
+  max-width: 76ch;
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+}
+
+.scheduleGrid,
+.teamGrid {
+  display: grid;
+  align-items: start;
+  gap: 1.25rem 1.75rem;
+}
+
+.scheduleGrid h3,
+.teamGrid h3 { margin-bottom: 0.4rem; }
+
+.scheduleTable table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.scheduleTable thead {
+  border-top: 1px solid var(--rule);
+  color: var(--link-hover);
+  background: var(--wash);
+}
+
+.scheduleTable th:first-child { border-radius: 0.5rem 0 0 0; }
+.scheduleTable th:last-child { border-radius: 0 0.5rem 0 0; }
+
+.scheduleTable th,
+.scheduleTable td {
+  padding: 0.375rem 0.55rem;
+  vertical-align: top;
+}
+
+.scheduleTable :is(th, td):first-child {
+  width: 31%;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.scheduleTable tbody td { border-bottom: 1px solid var(--rule); }
+
+.scheduleTable small {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.prose,
+.informationList {
+  display: grid;
+  gap: 0.625rem;
+  max-width: 78ch;
+}
+
+.informationList h3 { margin-bottom: 0.2rem; }
+
+.registrationLinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 0.75rem;
+}
+
+.faqGrid { max-width: 54rem; }
+.faqGrid details { border-bottom: 1px solid var(--rule); }
+
+.faqGrid summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block: 0.4rem;
+  cursor: pointer;
+  font-weight: 650;
+  list-style: none;
+}
+
+.faqGrid summary::-webkit-details-marker { display: none; }
+.faqGrid summary:hover { color: var(--link); }
+
+.faqGrid p {
+  max-width: 76ch;
+  padding-bottom: 0.625rem;
+}
+
+.faqPlus {
+  flex: none;
+  color: var(--link);
+  font-size: 1.125rem;
+}
+
+.faqGrid details[open] .faqPlus { transform: rotate(45deg); }
+
+.teamContact { margin-bottom: 0.75rem; }
+
+.teamMembers li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem 0.625rem;
+  padding-block: 0.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.memberRole {
+  color: var(--muted);
+  text-align: right;
+}
+
+.siteFooter {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding-block: 1rem 1.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.footerHosts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.875rem;
+}
+
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 42.5rem) {
+  .cover { grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); }
+
+  .coverArt {
+    width: min(102%, 27rem);
+    margin: -5% auto -3%;
+  }
+
+  .eventDetails { grid-template-columns: 1fr 1fr 1.35fr 1fr; }
+
+  .scheduleGrid,
+  .teamGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 25rem) {
+  .eventDetails {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.125rem;
+  }
+
+  .eventDetails > div {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.375rem;
+  }
+
+  .scheduleTable th,
+  .scheduleTable td { padding-inline: 0.425rem; }
+
+  .scheduleTable :is(th, td):first-child { font-size: 0.8125rem; }
+}
